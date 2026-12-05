@@ -29,6 +29,19 @@
 
   networking.hostName = "alpha";
 
+  # HACK: test kernel fix
+  boot.kernelPatches = [
+    {
+      name = "enable-9p";
+      patch = null;
+      structuredExtraConfig = {
+        "9P_FS" = lib.kernel.module;
+        NET_9P = lib.kernel.module;
+        NET_9P_VIRTIO = lib.kernel.module;
+      };
+    }
+  ];
+
   # User accounts
   users.users.coopetal = {
     isNormalUser = true;
