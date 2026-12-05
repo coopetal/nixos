@@ -33,7 +33,7 @@ in
       enable = true;
       services = {
         jellyfin.port = 8096;
-        bazarr.port = config.services.bazarr.listenPort; # Default: 6767
+        bazarr.port = config.services.bazarr.settings.general.port; # Default: 6767
         radarr.port = 7878;
         sonarr.port = 8989;
         prowlarr.port = 9696;
